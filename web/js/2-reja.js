@@ -30,12 +30,57 @@ var JUFT_KUN = [
   { vaqt: "16:20", oxiri: "17:00", nom: "Kush va uy ishi", tur: "uy" },
 ];
 
-// Hafta kuni -> shablon (0 = yakshanba: shablon yo'q)
-function kunShabloni(sana) {
+// Hafta kuni -> "toq" / "juft" / null (yakshanba)
+function kunTuri(sana) {
   var d = sana.getDay();
-  if (d === 1 || d === 3 || d === 5) return TOQ_KUN;
-  if (d === 2 || d === 4 || d === 6) return JUFT_KUN;
+  if (d === 1 || d === 3 || d === 5) return "toq";
+  if (d === 2 || d === 4 || d === 6) return "juft";
   return null;
+}
+
+// Foydalanuvchi o'zi saqlagan shablon bo'lsa — o'sha, aks holda koddagi standart.
+// diqqat.shablonlar = { toq: [ {vaqt, oxiri?, nom, tur, budilnik?} ], juft: [...] }
+function joriyShablon(tur) {
+  var saqlangan = oqi("shablonlar", {});
+  if (saqlangan[tur] && saqlangan[tur].length) return saqlangan[tur];
+  return tur === "toq" ? TOQ_KUN : tur === "juft" ? JUFT_KUN : null;
+}
+
+function kunShabloni(sana) {
+  return joriyShablon(kunTuri(sana));
+}
+
+// Tanlangan kun rejasini shu turdagi (toq/juft) kunlar uchun doimiy shablon qilish.
+// Kelgusi shu turdagi kunlarda hali hech narsa belgilanmagan bo'lsa, ular ham yangilanadi.
+function shablonQilibSaqla(sana) {
+  var tur = kunTuri(sana);
+  var royxat = saralash(kunVazifalari(sanaKalit(sana)));
+  if (!tur || !royxat.length) return 0;
+  var shablon = royxat.map(function (v) {
+    var s = { vaqt: v.vaqt, nom: v.nom, tur: v.tur };
+    if (v.oxiri) s.oxiri = v.oxiri;
+    if (v.budilnik || v.tur === "turish") s.budilnik = true;
+    return s;
+  });
+  var hammasi = oqi("shablonlar", {});
+  hammasi[tur] = shablon;
+  yoz("shablonlar", hammasi);
+
+  var bugun = sanaKalit(new Date());
+  var tanlangan = sanaKalit(sana);
+  var reja = rejaHammasi();
+  var yangilandi = 0;
+  Object.keys(reja).forEach(function (kalit) {
+    var q = kalit.split("-");
+    var kun = new Date(Number(q[0]), Number(q[1]) - 1, Number(q[2]));
+    var tegilmagan = reja[kalit].every(function (v) { return !v.bajarildi; });
+    if (kalit > bugun && kalit !== tanlangan && kunTuri(kun) === tur && tegilmagan) {
+      reja[kalit] = shablondanRoyxat(shablon);
+      yangilandi++;
+    }
+  });
+  yoz("reja", reja);
+  return yangilandi;
 }
 
 function rejaHammasi() {
@@ -106,10 +151,12 @@ function rejaChiz() {
   var kalit = sanaKalit(REJA.kun);
   var royxat = saralash(kunVazifalari(kalit));
   var bugunKalit = sanaKalit(new Date());
-  var shablon = kunShabloni(REJA.kun);
+  var tur = kunTuri(REJA.kun);
 
   $("tanlanganKun").textContent = (kalit === bugunKalit ? "Bugun, " : "") + chiroyliSana(REJA.kun) +
-    (shablon === TOQ_KUN ? " · toq kun" : shablon === JUFT_KUN ? " · juft kun" : "");
+    (tur ? " · " + tur + " kun" : "");
+  $("shablonQil").hidden = !tur || !royxat.length;
+  $("shablonQil").textContent = "📌 Shu reja har " + tur + " kunda qo'yilsin";
 
   var ul = $("vazifalar");
   if (!royxat.length) {
@@ -222,8 +269,17 @@ function rejaBoshla() {
     formaHolati(null);
     rejaChiz();
   }
-  $("shablonToq").addEventListener("click", function () { shablonQoy(TOQ_KUN, "toq kun"); });
-  $("shablonJuft").addEventListener("click", function () { shablonQoy(JUFT_KUN, "juft kun"); });
+  $("shablonToq").addEventListener("click", function () { shablonQoy(joriyShablon("toq"), "toq kun"); });
+  $("shablonJuft").addEventListener("click", function () { shablonQoy(joriyShablon("juft"), "juft kun"); });
+
+  $("shablonQil").addEventListener("click", function () {
+    var tur = kunTuri(REJA.kun);
+    if (!confirm("Shu kungi reja endi har " + tur + " kunda avtomatik qo'yiladi. Saqlaymi?")) return;
+    var son = shablonQilibSaqla(REJA.kun);
+    alert("Saqlandi ✅ " + tur.charAt(0).toUpperCase() + tur.slice(1) + " kunlar uchun yangi reja." +
+      (son ? "\nKelgusi " + son + " ta kunning rejasi ham yangilandi." : ""));
+    rejaChiz();
+  });
 
   $("oldingiKun").addEventListener("click", function () {
     REJA.kun.setDate(REJA.kun.getDate() - 1);

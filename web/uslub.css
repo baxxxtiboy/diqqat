@@ -130,3 +130,12 @@ input:focus, select:focus { outline: 2px solid var(--asosiy); outline-offset: 0;
 .mashq.tayyor { border-color: var(--yashil); }
 .mashq.tayyor .tugma { display: none; }
 #budilnikEkran .blok-soat { margin-top: 0; }
+
+/* Zaxira */
+.zaxira summary { cursor: pointer; list-style: none; }
+.zaxira summary::-webkit-details-marker { display: none; }
+.zaxira summary::after { content: " ▾"; color: var(--xira); }
+.zaxira[open] summary::after { content: " ▴"; }
+.zaxira { margin-top: 12px; }
+textarea { width: 100%; font: 13px/1.4 ui-monospace, monospace; color: var(--matn); background: var(--fon);
+  border: 1px solid var(--chegara); border-radius: 10px; padding: 10px; margin-top: 10px; resize: vertical; word-break: break-all; }

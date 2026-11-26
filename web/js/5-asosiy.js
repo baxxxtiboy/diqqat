@@ -43,6 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
   baholarBoshla();
   blokBoshla();
   budilnikBoshla();
+  zaxiraBoshla();
   sahifaTanla();
   window.addEventListener("hashchange", sahifaTanla);
 

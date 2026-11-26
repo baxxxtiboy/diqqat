@@ -108,6 +108,22 @@
         <button class="tugma" id="shablonToq">Toq kun rejasi<small>Du · Chor · Ju</small></button>
         <button class="tugma" id="shablonJuft">Juft kun rejasi<small>Se · Pay · Sh</small></button>
       </div>
+      <button class="tugma" id="shablonQil" hidden>📌 Shu reja har kuni qo'yilsin</button>
+
+      <!-- Zaxira: rejalar, baholar, shablonlar -> matn kod -> boshqa telefon/ilovaga -->
+      <details class="karta zaxira">
+        <summary><strong>💾 Zaxira va ko'chirish</strong></summary>
+        <p class="xira">Rejalar, baholar va shablonlar shu brauzerda (yoki ilovada) saqlanadi. Boshqa joyga o'tkazish uchun:</p>
+        <ol class="qadamlar">
+          <li><b>Nusxa olish</b>ni bosing — kod nusxalanadi.</li>
+          <li>Uni Telegram'dagi "Saqlangan xabarlar"ga yuboring.</li>
+          <li>Ilovada (yoki boshqa brauzerda) kodni pastga qo'yib <b>Tiklash</b>ni bosing.</li>
+        </ol>
+        <button class="tugma asosiy" id="zNusxa">📋 Nusxa olish</button>
+        <textarea id="zMatn" rows="4" placeholder="Kodni shu yerga qo'ying"></textarea>
+        <button class="tugma" id="zTiklash">♻️ Tiklash</button>
+        <p class="xira kichik-matn" id="zHolat"></p>
+      </details>
     </section>
 
     <!-- BAHOLAR -->
@@ -213,6 +229,7 @@
   <script src="js/3-baholar.js"></script>
   <script src="js/4-blok.js"></script>
   <script src="js/6-budilnik.js"></script>
+  <script src="js/7-zaxira.js"></script>
   <script src="js/5-asosiy.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 // Offline ishlash: avval tarmoqdan, bo'lmasa saqlangan nusxadan.
-var NOM = "diqqat-v2";
+var NOM = "diqqat-v3";
 var FAYLLAR = [
   "./", "index.html", "uslub.css", "belgi.svg", "manifest.json",
-  "js/1-saqlash.js", "js/2-reja.js", "js/3-baholar.js", "js/4-blok.js", "js/5-asosiy.js", "js/6-budilnik.js",
+  "js/1-saqlash.js", "js/2-reja.js", "js/3-baholar.js", "js/4-blok.js", "js/5-asosiy.js", "js/6-budilnik.js", "js/7-zaxira.js",
 ];
 
 self.addEventListener("install", function (e) {

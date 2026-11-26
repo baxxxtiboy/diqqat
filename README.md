@@ -5,6 +5,8 @@ Telefonda kam, darsda ko'p vaqt o'tkazish uchun.
 - **Reja** — kunlik vazifalar (boshlanish–tugash vaqti), o'zgartirish, bajarilgan foiz, 🔥 ketma-ket kunlar.
   Toq kunlar (Du/Chor/Ju) va juft kunlar (Se/Pay/Sh) rejasi har kuni avtomatik qo'yiladi (`js/2-reja.js`: TOQ_KUN, JUFT_KUN).
 - **Turish (budilnik)** — standart 06:00, Du–Sh. 10 otjimaniya, 10 o'tirib-turish va 1 daqiqa planka qilinmaguncha o'chmaydi.
+- **📌 Shablon** — o'zgartirilgan kun rejasini "Shu reja har toq/juft kunda qo'yilsin" bilan doimiy qilish.
+- **💾 Zaxira** — hamma ma'lumot bitta kodga (`DIQQAT1:...`); saytdan ilovaga shu bilan ko'chiriladi (`js/7-zaxira.js`).
 - **Baholar** — har fan bo'yicha baholar va o'rtacha (eng zaif fan tepada).
 - **Blok** (faqat Android) — Telegramdan boshqa ilovalarda belgilangan vaqtdan (standart 1 soat)
   ko'p o'tirilsa, ular **3 soatga yopiladi**. "Hozir 3 soat dars qilaman" tugmasi blokni darhol yoqadi.
