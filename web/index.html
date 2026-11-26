@@ -24,6 +24,31 @@
     </div>
   </section>
 
+  <!-- ===== Budilnik ekrani: mashqlarsiz o'chmaydi ===== -->
+  <section id="budilnikEkran" class="blok-ekran" hidden>
+    <div class="blok-ichi">
+      <div class="blok-soat" id="bSoat">06:00</div>
+      <h1>Xayrli tong! Turish vaqti ☀️</h1>
+      <p class="blok-izoh">Budilnik 3 ta mashqdan keyin o'chadi.</p>
+
+      <div class="mashq" id="mOtj">
+        <div><strong>💪 Otjimaniya</strong><span class="xira" id="mOtjSon">0 / 10</span></div>
+        <button class="tugma asosiy" data-mashq="otj">+1</button>
+      </div>
+      <div class="mashq qulf" id="mOtir">
+        <div><strong>🦵 O'tirib-turish</strong><span class="xira" id="mOtirSon">0 / 10</span></div>
+        <button class="tugma asosiy" data-mashq="otir">+1</button>
+      </div>
+      <div class="mashq qulf" id="mPlanka">
+        <div><strong>🧱 Planka 1 daqiqa</strong><span class="xira" id="mPlankaSon">60 soniya</span></div>
+        <button class="tugma asosiy" id="plankaBoshla">Boshlash</button>
+      </div>
+      <p class="xira kichik-matn" id="mIzoh">Har bir takrorda "+1" ni bos.</p>
+
+      <button class="tugma asosiy" id="budilnikTamom" hidden>✅ Tamom! Kunni boshlash</button>
+    </div>
+  </section>
+
   <!-- ===== Oddiy ilova ===== -->
   <main id="ilova">
     <header class="sarlavha">
@@ -37,6 +62,7 @@
     <nav class="tablar">
       <button data-tab="reja" class="faol">📋 Reja</button>
       <button data-tab="baholar">🎓 Baholar</button>
+      <button data-tab="budilnik">⏰ Turish</button>
       <button data-tab="blok">🔒 Blok</button>
     </nav>
 
@@ -59,18 +85,29 @@
       <ul class="vazifalar" id="vazifalar"></ul>
 
       <form class="karta qoshish" id="vazifaForm">
-        <input type="time" id="vVaqt" required>
+        <strong id="vSarlavha">Yangi vazifa</strong>
+        <div class="vaqtlar">
+          <label>Boshlanish<input type="time" id="vVaqt" required></label>
+          <label>Tugash (ixtiyoriy)<input type="time" id="vOxiri"></label>
+        </div>
         <input type="text" id="vNom" placeholder="Masalan: Matematika uy vazifasi" maxlength="80" required>
         <select id="vTur">
           <option value="dars">📚 Dars</option>
           <option value="uy">✏️ Uy vazifa</option>
+          <option value="ibodat">🕌 Nomoz</option>
+          <option value="turish">⏰ Turish</option>
           <option value="sport">⚽ Sport</option>
           <option value="dam">😌 Dam olish</option>
           <option value="boshqa">📌 Boshqa</option>
         </select>
-        <button class="tugma asosiy" type="submit">Qo'shish</button>
+        <button class="tugma asosiy" type="submit" id="vSaqla">Qo'shish</button>
+        <button class="tugma" type="button" id="vBekor" hidden>Bekor qilish</button>
       </form>
-      <button class="tugma" id="shablon">⚡ "Maktab kuni" shablonini qo'shish</button>
+      <p class="xira kichik-matn">Vazifani o'zgartirish uchun nomiga yoki ✎ ga bosing.</p>
+      <div class="ikki-tugma">
+        <button class="tugma" id="shablonToq">Toq kun rejasi<small>Du · Chor · Ju</small></button>
+        <button class="tugma" id="shablonJuft">Juft kun rejasi<small>Se · Pay · Sh</small></button>
+      </div>
     </section>
 
     <!-- BAHOLAR -->
@@ -94,6 +131,39 @@
       <p class="xira kichik-matn">Bahoni o'chirish uchun ustiga bosing.</p>
     </section>
 
+    <!-- BUDILNIK -->
+    <section class="tab" id="tab-budilnik" hidden>
+      <div id="budilnikIlovada" hidden>
+        <div class="karta" id="budilnikHolat"></div>
+        <div class="karta">
+          <label class="yoqgich"><input type="checkbox" id="bYoq"> <strong>Budilnik yoqilgan</strong></label>
+          <label>Turish vaqti<input type="time" id="bVaqt" value="06:00"></label>
+          <p class="xira">Qaysi kunlari:</p>
+          <div class="kunlar" id="bKunlar">
+            <button type="button" data-k="1">Du</button><button type="button" data-k="2">Se</button>
+            <button type="button" data-k="3">Chor</button><button type="button" data-k="4">Pay</button>
+            <button type="button" data-k="5">Ju</button><button type="button" data-k="6">Sh</button>
+            <button type="button" data-k="0">Ya</button>
+          </div>
+          <button class="tugma asosiy" id="bSaqla">Saqlash</button>
+        </div>
+        <div class="karta">
+          <strong>O'chirish uchun mashqlar</strong>
+          <ol class="qadamlar">
+            <li>10 ta otjimaniya</li>
+            <li>10 ta o'tirib-turish</li>
+            <li>1 daqiqa planka</li>
+          </ol>
+          <p class="xira">Budilnik mashqlar tugamaguncha jiringlaydi. Keyin bugungi rejadagi "Turish" belgilanadi.</p>
+          <button class="tugma" id="bSinov">🔔 10 soniyadan keyin sinab ko'rish</button>
+        </div>
+      </div>
+      <div id="budilnikSaytda" class="karta">
+        <strong>Budilnik faqat Android ilovada ishlaydi</strong>
+        <p class="xira">Ilovani "Blok" bo'limidagi havola orqali o'rnating.</p>
+      </div>
+    </section>
+
     <!-- BLOK -->
     <section class="tab" id="tab-blok" hidden>
       <!-- Ilova ichida ko'rinadi -->
@@ -110,7 +180,7 @@
 
         <div class="karta">
           <label for="limitTanla"><strong>Blokdan oldin ruxsat</strong></label>
-          <p class="xira">Shuncha o'tirsang, Telegramdan boshqa ilovalar 1 soatga yopiladi. Keyin hisob yana boshlanadi.</p>
+          <p class="xira">Shuncha o'tirsang, Telegramdan boshqa ilovalar 3 soatga yopiladi. Keyin hisob yana boshlanadi.</p>
           <select id="limitTanla">
             <option value="15">15 daqiqa</option>
             <option value="30">30 daqiqa</option>
@@ -119,7 +189,7 @@
             <option value="90">1,5 soat</option>
             <option value="120">2 soat</option>
           </select>
-          <button class="tugma asosiy" id="diqqatBoshla">🎯 Hozir 1 soat dars qilaman (blokni yoq)</button>
+          <button class="tugma asosiy" id="diqqatBoshla">🎯 Hozir 3 soat dars qilaman (blokni yoq)</button>
         </div>
         <p class="xira kichik-matn">Doim ochiq: Telegram, qo'ng'iroqlar, sozlamalar, bosh ekran.</p>
       </div>
@@ -142,6 +212,7 @@
   <script src="js/2-reja.js"></script>
   <script src="js/3-baholar.js"></script>
   <script src="js/4-blok.js"></script>
+  <script src="js/6-budilnik.js"></script>
   <script src="js/5-asosiy.js"></script>
 </body>
 </html>

@@ -46,7 +46,7 @@ function blokChiz() {
 
   $("holatKarta").innerHTML = bloklangan
     ? "<strong>🔒 Blok yoqilgan</strong><p class=\"xira\">Telegramdan boshqasi " + soatMatn(h.blokTugashi - hozir) + " dan keyin ochiladi.</p>"
-    : "<strong>🔓 Hozir blok yo'q</strong><p class=\"xira\">Limit tugasa avtomatik 1 soatga yopiladi.</p>";
+    : "<strong>🔓 Hozir blok yo'q</strong><p class=\"xira\">Limit tugasa avtomatik 3 soatga yopiladi.</p>";
 
   var tanla = $("limitTanla");
   if (document.activeElement !== tanla) tanla.value = String(h.limitDaq);
@@ -92,8 +92,8 @@ function blokBoshla() {
   });
 
   $("diqqatBoshla").addEventListener("click", function () {
-    if (!confirm("1 soat davomida Telegramdan boshqa ilovalar yopiladi. Boshlaymizmi?")) return;
-    DIQQAT.android.blokBoshla(60);
+    if (!confirm("3 soat davomida Telegramdan boshqa ilovalar yopiladi. Boshlaymizmi?")) return;
+    DIQQAT.android.blokBoshla(180);
     blokChiz();
   });
 

@@ -1,19 +1,42 @@
-// Kunlik reja: vazifalar ro'yxati, bajarilgan foiz, ketma-ket kunlar (olov).
-// Tuzilma: diqqat.reja = { "2026-11-26": [ {id, vaqt:"16:00", nom, tur, bajarildi} ] }
+// Kunlik reja: vazifalar ro'yxati, tahrirlash, toq/juft kun shablonlari, ketma-ket kunlar (olov).
+// Tuzilma: diqqat.reja = { "2026-11-26": [ {id, vaqt:"08:00", oxiri:"13:00", nom, tur, bajarildi, budilnik?} ] }
+//          diqqat.toldirildi = ["2026-11-26", ...]  — shablon avtomatik qo'yilgan kunlar
 
 var REJA = {
   kun: new Date(),
-  turBelgi: { dars: "📚", uy: "✏️", sport: "⚽", dam: "😌", boshqa: "📌" },
-  shablon: [
-    { vaqt: "08:00", nom: "Maktab darslari", tur: "dars" },
-    { vaqt: "14:00", nom: "Tushlik va dam", tur: "dam" },
-    { vaqt: "15:00", nom: "Uy vazifalari", tur: "uy" },
-    { vaqt: "17:00", nom: "Sport yoki sayr", tur: "sport" },
-    { vaqt: "18:00", nom: "Ertangi darslarni takrorlash", tur: "dars" },
-    { vaqt: "21:00", nom: "Telefonsiz kitob o'qish", tur: "boshqa" },
-    { vaqt: "22:00", nom: "Uxlash", tur: "dam" },
-  ],
+  tahrirId: null, // tahrirlanayotgan vazifa (null = yangi qo'shish)
+  turBelgi: { turish: "⏰", dars: "📚", uy: "✏️", ibodat: "🕌", sport: "⚽", dam: "😌", boshqa: "📌" },
 };
+
+var TURISH = { vaqt: "06:00", nom: "Turish: 10 otjimaniya, 10 o'tirib-turish, 1 daq planka", tur: "turish", budilnik: true };
+
+// Toq kunlar: dushanba, chorshanba, juma
+var TOQ_KUN = [
+  TURISH,
+  { vaqt: "08:00", oxiri: "13:00", nom: "Maktab", tur: "dars" },
+  { vaqt: "13:00", oxiri: "14:00", nom: "Dam olish, sayr", tur: "dam" },
+  { vaqt: "15:20", oxiri: "17:10", nom: "IT", tur: "dars" },
+  { vaqt: "19:10", nom: "Uyga kelish", tur: "boshqa" },
+  { vaqt: "19:10", oxiri: "19:40", nom: "Nomozlar", tur: "ibodat" },
+  { vaqt: "19:40", oxiri: "20:20", nom: "Tushlik (40 daqiqa)", tur: "dam" },
+  { vaqt: "20:30", oxiri: "21:40", nom: "Uy vazifalari", tur: "uy" },
+];
+
+// Juft kunlar: seshanba, payshanba, shanba
+var JUFT_KUN = [
+  TURISH,
+  { vaqt: "08:00", oxiri: "13:00", nom: "Maktab", tur: "dars" },
+  { vaqt: "13:00", oxiri: "15:20", nom: "Dam olish", tur: "dam" },
+  { vaqt: "16:20", oxiri: "17:00", nom: "Kush va uy ishi", tur: "uy" },
+];
+
+// Hafta kuni -> shablon (0 = yakshanba: shablon yo'q)
+function kunShabloni(sana) {
+  var d = sana.getDay();
+  if (d === 1 || d === 3 || d === 5) return TOQ_KUN;
+  if (d === 2 || d === 4 || d === 6) return JUFT_KUN;
+  return null;
+}
 
 function rejaHammasi() {
   return oqi("reja", {});
@@ -36,14 +59,35 @@ function saralash(royxat) {
   });
 }
 
+function shablondanRoyxat(shablon) {
+  return shablon.map(function (s) {
+    var v = { id: yangiId(), vaqt: s.vaqt, nom: s.nom, tur: s.tur, bajarildi: false };
+    if (s.oxiri) v.oxiri = s.oxiri;
+    if (s.budilnik) v.budilnik = true;
+    return v;
+  });
+}
+
+// Bugun yoki kelajakdagi bo'sh kunga bir marta shablon qo'yiladi.
+// Keyin hammasini o'chirsangiz, qayta qo'yilmaydi.
+function avtoToldir(sana) {
+  var kalit = sanaKalit(sana);
+  if (kalit < sanaKalit(new Date())) return;
+  var toldirildi = oqi("toldirildi", []);
+  if (toldirildi.indexOf(kalit) !== -1) return;
+  toldirildi.push(kalit);
+  yoz("toldirildi", toldirildi.slice(-90));
+  var shablon = kunShabloni(sana);
+  if (shablon && !kunVazifalari(kalit).length) kunniSaqla(kalit, shablondanRoyxat(shablon));
+}
+
 // Ketma-ket nechta kun rejaning hammasi bajarilgan (bugun hali tugamagan bo'lsa, kechadan sanaladi)
 function olovHisobla() {
   var hammasi = rejaHammasi();
   var kun = new Date();
   var son = 0;
   var bugun = hammasi[sanaKalit(kun)] || [];
-  var bugunTayyor = bugun.length && bugun.every(function (v) { return v.bajarildi; });
-  if (bugunTayyor) son = 1;
+  if (bugun.length && bugun.every(function (v) { return v.bajarildi; })) son = 1;
   for (var i = 0; i < 365; i++) {
     kun.setDate(kun.getDate() - 1);
     var r = hammasi[sanaKalit(kun)] || [];
@@ -53,22 +97,30 @@ function olovHisobla() {
   return son;
 }
 
+function vaqtMatn(v) {
+  return toza(v.vaqt) + (v.oxiri ? '<small>' + toza(v.oxiri) + "</small>" : "");
+}
+
 function rejaChiz() {
+  avtoToldir(REJA.kun);
   var kalit = sanaKalit(REJA.kun);
   var royxat = saralash(kunVazifalari(kalit));
   var bugunKalit = sanaKalit(new Date());
+  var shablon = kunShabloni(REJA.kun);
 
-  $("tanlanganKun").textContent = kalit === bugunKalit ? "Bugun" : chiroyliSana(REJA.kun);
+  $("tanlanganKun").textContent = (kalit === bugunKalit ? "Bugun, " : "") + chiroyliSana(REJA.kun) +
+    (shablon === TOQ_KUN ? " · toq kun" : shablon === JUFT_KUN ? " · juft kun" : "");
 
   var ul = $("vazifalar");
   if (!royxat.length) {
     ul.innerHTML = '<li class="bosh">Hali reja yo\'q. Pastdan qo\'shing yoki shablonni bosing.</li>';
   } else {
     ul.innerHTML = royxat.map(function (v) {
-      return '<li class="vazifa' + (v.bajarildi ? " tayyor" : "") + '" data-id="' + v.id + '">' +
+      return '<li class="vazifa' + (v.bajarildi ? " tayyor" : "") + (v.id === REJA.tahrirId ? " tahrirda" : "") + '" data-id="' + v.id + '">' +
         '<button class="belgi" data-amal="belgila" aria-label="Bajarildi">' + (v.bajarildi ? "✓" : "") + "</button>" +
-        '<span class="vaqt">' + toza(v.vaqt) + "</span>" +
-        '<span class="nom">' + (REJA.turBelgi[v.tur] || "") + " " + toza(v.nom) + "</span>" +
+        '<span class="vaqt">' + vaqtMatn(v) + "</span>" +
+        '<span class="nom" data-amal="tahrir">' + (REJA.turBelgi[v.tur] || "") + " " + toza(v.nom) + "</span>" +
+        '<button class="ochir" data-amal="tahrir" aria-label="O\'zgartirish">✎</button>' +
         '<button class="ochir" data-amal="ochir" aria-label="O\'chirish">✕</button>' +
         "</li>";
     }).join("");
@@ -88,31 +140,73 @@ function rejaChiz() {
   $("olov").textContent = "🔥 " + olovHisobla();
 }
 
+// Formani yangi qo'shish yoki tahrirlash holatiga o'tkazish
+function formaHolati(v) {
+  REJA.tahrirId = v ? v.id : null;
+  $("vSarlavha").textContent = v ? "✎ Vazifani o'zgartirish" : "Yangi vazifa";
+  $("vSaqla").textContent = v ? "Saqlash" : "Qo'shish";
+  $("vBekor").hidden = !v;
+  $("vNom").value = v ? v.nom : "";
+  $("vOxiri").value = v && v.oxiri ? v.oxiri : "";
+  $("vTur").value = v ? v.tur : "dars";
+  if (v) {
+    $("vVaqt").value = v.vaqt;
+    $("vazifaForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("vNom").focus();
+  }
+}
+
 function rejaBoshla() {
   $("vazifaForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var kalit = sanaKalit(REJA.kun);
     var royxat = kunVazifalari(kalit);
-    royxat.push({
-      id: yangiId(),
+    var maydon = {
       vaqt: $("vVaqt").value,
+      oxiri: $("vOxiri").value || undefined,
       nom: $("vNom").value.trim(),
       tur: $("vTur").value,
-      bajarildi: false,
-    });
+    };
+    if (REJA.tahrirId) {
+      royxat.forEach(function (v) {
+        if (v.id !== REJA.tahrirId) return;
+        v.vaqt = maydon.vaqt;
+        v.nom = maydon.nom;
+        v.tur = maydon.tur;
+        if (maydon.oxiri) v.oxiri = maydon.oxiri;
+        else delete v.oxiri;
+      });
+    } else {
+      var yangi = { id: yangiId(), vaqt: maydon.vaqt, nom: maydon.nom, tur: maydon.tur, bajarildi: false };
+      if (maydon.oxiri) yangi.oxiri = maydon.oxiri;
+      royxat.push(yangi);
+    }
     kunniSaqla(kalit, royxat);
-    $("vNom").value = "";
+    formaHolati(null);
+    rejaChiz();
+  });
+
+  $("vBekor").addEventListener("click", function () {
+    formaHolati(null);
     rejaChiz();
   });
 
   $("vazifalar").addEventListener("click", function (e) {
-    var tugma = e.target.closest("button[data-amal]");
-    if (!tugma) return;
-    var id = tugma.closest("li").dataset.id;
+    var t = e.target.closest("[data-amal]");
+    if (!t) return;
+    var id = t.closest("li").dataset.id;
     var kalit = sanaKalit(REJA.kun);
     var royxat = kunVazifalari(kalit);
-    if (tugma.dataset.amal === "ochir") {
+    var amal = t.dataset.amal;
+    if (amal === "tahrir") {
+      formaHolati(royxat.filter(function (v) { return v.id === id; })[0]);
+      rejaChiz();
+      return;
+    }
+    if (amal === "ochir") {
+      if (!confirm("Bu vazifani o'chiraymi?")) return;
       royxat = royxat.filter(function (v) { return v.id !== id; });
+      if (REJA.tahrirId === id) formaHolati(null);
     } else {
       royxat.forEach(function (v) { if (v.id === id) v.bajarildi = !v.bajarildi; });
     }
@@ -120,23 +214,25 @@ function rejaBoshla() {
     rejaChiz();
   });
 
-  $("shablon").addEventListener("click", function () {
+  // Shablon tugmalari: tanlangan kun rejasini almashtiradi
+  function shablonQoy(shablon, nomi) {
     var kalit = sanaKalit(REJA.kun);
-    var royxat = kunVazifalari(kalit);
-    REJA.shablon.forEach(function (s) {
-      var bor = royxat.some(function (v) { return v.vaqt === s.vaqt && v.nom === s.nom; });
-      if (!bor) royxat.push({ id: yangiId(), vaqt: s.vaqt, nom: s.nom, tur: s.tur, bajarildi: false });
-    });
-    kunniSaqla(kalit, royxat);
+    if (kunVazifalari(kalit).length && !confirm("Bu kundagi reja " + nomi + " rejasiga almashtirilsinmi?")) return;
+    kunniSaqla(kalit, shablondanRoyxat(shablon));
+    formaHolati(null);
     rejaChiz();
-  });
+  }
+  $("shablonToq").addEventListener("click", function () { shablonQoy(TOQ_KUN, "toq kun"); });
+  $("shablonJuft").addEventListener("click", function () { shablonQoy(JUFT_KUN, "juft kun"); });
 
   $("oldingiKun").addEventListener("click", function () {
     REJA.kun.setDate(REJA.kun.getDate() - 1);
+    formaHolati(null);
     rejaChiz();
   });
   $("keyingiKun").addEventListener("click", function () {
     REJA.kun.setDate(REJA.kun.getDate() + 1);
+    formaHolati(null);
     rejaChiz();
   });
 
@@ -146,4 +242,12 @@ function rejaBoshla() {
   $("vVaqt").value = String(keyingi.getHours()).padStart(2, "0") + ":00";
 
   rejaChiz();
+}
+
+// Budilnik mashqlari tugaganda bugungi "Turish" vazifasini belgilaydi
+function turishniBelgila() {
+  var kalit = sanaKalit(new Date());
+  var royxat = kunVazifalari(kalit);
+  royxat.forEach(function (v) { if (v.budilnik || v.tur === "turish") v.bajarildi = true; });
+  kunniSaqla(kalit, royxat);
 }

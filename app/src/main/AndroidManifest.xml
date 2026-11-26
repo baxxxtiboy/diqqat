@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Budilnik: aniq vaqtda chalish, qayta yoqilganda tiklash, titrash -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <!-- Bosh ekran, qo'ng'iroq va Telegram ilovalarini topish uchun (Android 11+) -->
     <queries>
         <intent>
@@ -42,6 +48,30 @@
             android:taskAffinity="uz.diqqat.blok"
             android:excludeFromRecents="true"
             android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- Budilnik ekrani: qulf ustida ochiladi, mashqlarsiz yopilmaydi -->
+        <activity
+            android:name=".BudilnikActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="uz.diqqat.budilnik"
+            android:excludeFromRecents="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- Telefon qayta yoqilganda budilnikni tiklash -->
+        <receiver
+            android:name=".Yuklanish"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Qaysi ilova ochiqligini kuzatadigan xizmat -->
         <service

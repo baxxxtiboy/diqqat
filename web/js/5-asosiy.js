@@ -1,4 +1,4 @@
-// Ilovani ishga tushirish: tablar, blok ekrani, offline ishlash.
+// Ilovani ishga tushirish: tablar, blok va budilnik ekranlari, offline ishlash.
 
 function tabOch(nom) {
   document.querySelectorAll(".tablar button").forEach(function (b) {
@@ -9,14 +9,21 @@ function tabOch(nom) {
   });
   if (nom === "blok") blokChiz();
   if (nom === "reja") rejaChiz();
+  if (nom === "budilnik") budilnikChiz();
 }
 
-// #blok bo'lsa blok ekrani, aks holda oddiy ilova
+// #blok -> blok ekrani, #budilnik -> mashqlar ekrani, aks holda oddiy ilova
 function sahifaTanla() {
-  var blokda = location.hash === "#blok" && DIQQAT.android;
+  var ekran = DIQQAT.android ? location.hash : "";
+  var budilnikda = ekran === "#budilnik";
+  var blokda = ekran === "#blok";
+  var oldin = !$("budilnikEkran").hidden;
+  $("budilnikEkran").hidden = !budilnikda;
   $("blokEkran").hidden = !blokda;
-  $("ilova").hidden = !!blokda;
-  if (blokda) {
+  $("ilova").hidden = budilnikda || blokda;
+  if (budilnikda) {
+    if (!oldin) budilnikEkranBoshla();
+  } else if (blokda) {
     blokEkranRoyxat();
     blokEkranChiz();
   } else {
@@ -35,6 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
   rejaBoshla();
   baholarBoshla();
   blokBoshla();
+  budilnikBoshla();
   sahifaTanla();
   window.addEventListener("hashchange", sahifaTanla);
 

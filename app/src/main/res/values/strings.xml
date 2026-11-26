@@ -2,5 +2,5 @@
 <resources>
     <string name="nomi">Diqqat</string>
     <string name="xizmat_nomi">Diqqat bloklovchi</string>
-    <string name="xizmat_izoh">Telefonda ko\'p o\'tirsangiz, Telegramdan boshqa ilovalarni 1 soatga yopadi. Faqat qaysi ilova ochiqligini biladi, ekrandagi yozuvlarni o\'qimaydi va hech qayerga yubormaydi.</string>
+    <string name="xizmat_izoh">Telefonda ko\'p o\'tirsangiz, Telegramdan boshqa ilovalarni 3 soatga yopadi. Faqat qaysi ilova ochiqligini biladi, ekrandagi yozuvlarni o\'qimaydi va hech qayerga yubormaydi.</string>
 </resources>

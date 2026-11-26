@@ -23,6 +23,7 @@ class Kuzatuvchi : AccessibilityService() {
     private var oxirgiTik = 0L
     private var oxirgiHaydash = 0L
     private var doimOchiq = setOf<String>()
+    private var favqulodda = setOf<String>()
     private var klaviaturalar = setOf<String>()
 
     private val tik = object : Runnable {
@@ -72,7 +73,22 @@ class Kuzatuvchi : AccessibilityService() {
 
     private fun tekshir() {
         val p = joriy ?: return
+        // Budilnik mashqlari tugamagan bo'lsa: faqat qo'ng'iroq va sozlamalar ochiq, qolgani mashqlarga qaytadi
+        if (Budilnik.faol(this)) {
+            if (ekranOchiq() && p != packageName && p !in favqulodda) budilnikkaQayt()
+            return
+        }
         if (Sozlama.bloklanganmi(this) && ekranOchiq() && !ruxsatli(p)) haydash()
+    }
+
+    private fun budilnikkaQayt() {
+        val hozir = SystemClock.elapsedRealtime()
+        if (hozir - oxirgiHaydash < 1500) return
+        oxirgiHaydash = hozir
+        try {
+            startActivity(Intent(this, BudilnikActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: Exception) {
+        }
     }
 
     private fun haydash() {
@@ -110,9 +126,11 @@ class Kuzatuvchi : AccessibilityService() {
             "com.android.permissioncontroller", "com.android.packageinstaller",
             "com.google.android.packageinstaller",
         )
+        pm.queryIntentActivities(Intent(Intent.ACTION_DIAL), 0).forEach { toplam.add(it.activityInfo.packageName) }
+        // Budilnik paytida ham ochiq: qo'ng'iroq, sozlamalar (bosh ekran emas)
+        favqulodda = toplam.toSet()
         val uy = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         pm.queryIntentActivities(uy, 0).forEach { toplam.add(it.activityInfo.packageName) }
-        pm.queryIntentActivities(Intent(Intent.ACTION_DIAL), 0).forEach { toplam.add(it.activityInfo.packageName) }
         doimOchiq = toplam
 
         val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager

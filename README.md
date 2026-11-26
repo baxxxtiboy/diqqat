@@ -2,10 +2,12 @@
 
 Telefonda kam, darsda ko'p vaqt o'tkazish uchun.
 
-- **Reja** — kunlik vazifalar, bajarilgan foiz, 🔥 ketma-ket kunlar, "Maktab kuni" shabloni.
+- **Reja** — kunlik vazifalar (boshlanish–tugash vaqti), o'zgartirish, bajarilgan foiz, 🔥 ketma-ket kunlar.
+  Toq kunlar (Du/Chor/Ju) va juft kunlar (Se/Pay/Sh) rejasi har kuni avtomatik qo'yiladi (`js/2-reja.js`: TOQ_KUN, JUFT_KUN).
+- **Turish (budilnik)** — standart 06:00, Du–Sh. 10 otjimaniya, 10 o'tirib-turish va 1 daqiqa planka qilinmaguncha o'chmaydi.
 - **Baholar** — har fan bo'yicha baholar va o'rtacha (eng zaif fan tepada).
 - **Blok** (faqat Android) — Telegramdan boshqa ilovalarda belgilangan vaqtdan (standart 1 soat)
-  ko'p o'tirilsa, ular **1 soatga yopiladi**. "Hozir 1 soat dars qilaman" tugmasi blokni darhol yoqadi.
+  ko'p o'tirilsa, ular **3 soatga yopiladi**. "Hozir 3 soat dars qilaman" tugmasi blokni darhol yoqadi.
   Doim ochiq: Telegram, qo'ng'iroqlar, sozlamalar, bosh ekran.
 
 ## Tuzilishi
@@ -17,12 +19,16 @@ web/                 interfeys (sayt ham, ilova ham shuni ko'rsatadi)
   js/3-baholar.js    baholar
   js/4-blok.js       blok bo'limi (Android ko'prigi bilan)
   js/5-asosiy.js     ishga tushirish
+  js/6-budilnik.js   budilnik sozlamasi va mashqlar ekrani
 app/src/main/java/uz/diqqat/
   Kuzatuvchi.kt      qaysi ilova ochiqligini kuzatadi, kerak bo'lsa yopadi
   Sozlama.kt         limit, hisob, blok vaqti
   Kopriq.kt          JS <-> Android ko'prigi
   AsosiyActivity.kt  asosiy oyna (WebView)
   BlokActivity.kt    blok ekrani
+  Budilnik.kt        budilnik vaqti, ovoz, titrash
+  BudilnikActivity.kt  qulf ustida chiqadigan mashqlar ekrani
+  Yuklanish.kt       telefon qayta yoqilganda budilnikni tiklaydi
 ```
 
 ## Qanday yig'iladi

@@ -10,7 +10,7 @@ import java.util.Locale
  * Bloklash qoidalari va ularning saqlanishi.
  *
  * Qoida: Telegramdan boshqa ilovalarda [limitDaq] daqiqa o'tirilsa,
- * ular [BLOK_DAQ] daqiqaga (1 soat) yopiladi. Blok tugagach hisob yana noldan boshlanadi.
+ * ular [BLOK_DAQ] daqiqaga (3 soat) yopiladi. Blok tugagach hisob yana noldan boshlanadi.
  * Yarim tunda ham hisob nolga tushadi.
  *
  * SharedPreferences "diqqat":
@@ -20,7 +20,7 @@ import java.util.Locale
  *   blokTugashi   Long  (blok tugaydigan vaqt, epoch ms; 0 = blok yo'q)
  */
 object Sozlama {
-    const val BLOK_DAQ = 60
+    const val BLOK_DAQ = 180
 
     private fun prefs(c: Context) = c.getSharedPreferences("diqqat", Context.MODE_PRIVATE)
 
