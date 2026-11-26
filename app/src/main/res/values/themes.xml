@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Mavzu" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fon</item>
+        <item name="android:statusBarColor">@color/fon</item>
+        <item name="android:navigationBarColor">@color/fon</item>
+    </style>
+    <color name="fon">#0F1629</color>
+</resources>

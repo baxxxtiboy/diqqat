@@ -1,0 +1,101 @@
+/* Diqqat — umumiy uslub (ilova va sayt uchun bitta) */
+:root {
+  color-scheme: dark;
+  --fon: #0f1629;
+  --karta: #1a2340;
+  --chegara: #2a3558;
+  --matn: #eef1fa;
+  --xira: #93a0c4;
+  --asosiy: #ffb547;
+  --yashil: #4ade80;
+  --qizil: #f87171;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fon); color: var(--matn); }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px; line-height: 1.45;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; }
+[hidden] { display: none !important; }
+
+.sarlavha { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sarlavha h1 { margin: 0; font-size: 28px; letter-spacing: -.5px; }
+.sarlavha p { margin: 0; color: var(--xira); }
+.olov { background: var(--karta); border: 1px solid var(--chegara); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+
+.tablar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--karta); padding: 5px; border-radius: 14px; margin-bottom: 16px; }
+.tablar button { background: none; border: 0; color: var(--xira); padding: 10px 4px; border-radius: 10px; font: inherit; font-weight: 600; }
+.tablar button.faol { background: var(--chegara); color: var(--matn); }
+
+.karta { background: var(--karta); border: 1px solid var(--chegara); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+.xira { color: var(--xira); margin: 4px 0 0; }
+.kichik-matn { font-size: 13px; text-align: center; }
+
+.tugma { display: block; width: 100%; text-align: center; text-decoration: none; font: inherit; font-weight: 600;
+  padding: 13px; border-radius: 12px; border: 1px solid var(--chegara); background: var(--karta); color: var(--matn); margin-top: 10px; cursor: pointer; }
+.tugma.asosiy { background: var(--asosiy); color: #1b1300; border-color: var(--asosiy); }
+.tugma:active { transform: scale(.98); }
+.tugma:disabled { opacity: .5; }
+
+input, select { width: 100%; font: inherit; color: var(--matn); background: var(--fon); border: 1px solid var(--chegara);
+  border-radius: 10px; padding: 11px 12px; margin-top: 8px; }
+input:focus, select:focus { outline: 2px solid var(--asosiy); outline-offset: 0; }
+.qoshish input:first-child { margin-top: 0; }
+
+/* Kun tanlash */
+.kun-tanlash { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.kichik { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--chegara); background: var(--karta); color: var(--matn); font-size: 22px; }
+
+/* Progress */
+.progress-karta { display: flex; gap: 16px; align-items: center; }
+.halqa { --f: 0; width: 72px; height: 72px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--yashil) calc(var(--f) * 1%), var(--chegara) 0); }
+.halqa span { width: 56px; height: 56px; border-radius: 50%; background: var(--karta); display: grid; place-items: center; font-weight: 700; }
+
+/* Vazifalar */
+.vazifalar { list-style: none; padding: 0; margin: 0 0 12px; }
+.vazifa { display: flex; align-items: center; gap: 12px; background: var(--karta); border: 1px solid var(--chegara);
+  border-radius: 14px; padding: 12px; margin-bottom: 8px; }
+.vazifa .belgi { width: 26px; height: 26px; flex: none; border-radius: 8px; border: 2px solid var(--xira); background: none; color: var(--fon); font-weight: 900; }
+.vazifa.tayyor .belgi { background: var(--yashil); border-color: var(--yashil); }
+.vazifa.tayyor .nom { text-decoration: line-through; color: var(--xira); }
+.vazifa .vaqt { font-variant-numeric: tabular-nums; color: var(--asosiy); font-weight: 700; min-width: 48px; }
+.vazifa .nom { flex: 1; overflow-wrap: anywhere; }
+.vazifa .ochir { background: none; border: 0; color: var(--xira); font-size: 18px; padding: 4px 6px; }
+.bosh { text-align: center; color: var(--xira); padding: 20px 0; }
+
+/* Baholar */
+.umumiy-baho { display: flex; justify-content: space-between; align-items: center; }
+.umumiy-baho strong { font-size: 32px; }
+.baho-tugmalar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.baho-tugmalar button { font: inherit; font-weight: 800; font-size: 20px; padding: 10px 0; border-radius: 10px;
+  border: 1px solid var(--chegara); background: var(--fon); color: var(--matn); }
+.baho-tugmalar button.tanlangan { background: var(--asosiy); color: #1b1300; border-color: var(--asosiy); }
+.fanlar-royxat { list-style: none; padding: 0; margin: 0; }
+.fan { background: var(--karta); border: 1px solid var(--chegara); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+.fan-bosh { display: flex; justify-content: space-between; font-weight: 700; }
+.fan-baholar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.fan-baholar button { border: 0; border-radius: 7px; padding: 3px 9px; font: inherit; font-weight: 700; color: #111; }
+.b2 { background: var(--qizil); } .b3 { background: #fbbf24; } .b4 { background: #a3e635; } .b5 { background: var(--yashil); }
+
+/* Blok */
+.chiziq { height: 12px; background: var(--fon); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+.chiziq div { height: 100%; width: 0; background: var(--yashil); border-radius: 99px; transition: width .4s; }
+.chiziq div.xavf { background: var(--qizil); }
+.qadamlar { padding-left: 20px; color: var(--xira); }
+.qadamlar li { margin: 6px 0; }
+.qadamlar b { color: var(--matn); }
+.ogohlantirish { border-color: var(--asosiy); }
+
+/* Blok ekrani */
+.blok-ekran { position: fixed; inset: 0; background: radial-gradient(circle at 50% 0, #2b1d4a, var(--fon) 70%); overflow-y: auto; z-index: 9; }
+.blok-ichi { max-width: 480px; margin: 0 auto; padding: 48px 20px 32px; text-align: center; }
+.blok-belgi { font-size: 56px; }
+.blok-ichi h1 { margin: 8px 0; font-size: 26px; }
+.blok-izoh { color: var(--xira); margin: 8px 0; }
+.blok-soat { font-size: 64px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--asosiy); margin: 8px 0 16px; }
+.blok-reja { list-style: none; padding: 0; text-align: left; }
+.blok-reja li { background: var(--karta); border: 1px solid var(--chegara); border-radius: 12px; padding: 10px 14px; margin-bottom: 6px; }

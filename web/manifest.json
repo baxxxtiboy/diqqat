@@ -1,0 +1,12 @@
+{
+  "name": "Diqqat — kunlik reja",
+  "short_name": "Diqqat",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f1629",
+  "theme_color": "#0f1629",
+  "lang": "uz",
+  "icons": [
+    { "src": "belgi.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

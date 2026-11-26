@@ -1,0 +1,11 @@
+# Render: web/ papkasi oddiy statik sayt sifatida (server kerak emas, uxlamaydi)
+services:
+  - type: web
+    runtime: static
+    name: diqqat
+    buildCommand: ""
+    staticPublishPath: ./web
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache

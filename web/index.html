@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Diqqat — kunlik reja</title>
+  <meta name="theme-color" content="#0f1629">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="belgi.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="uslub.css">
+</head>
+<body>
+  <!-- ===== Blok ekrani (ilova boshqa ilovani yopganda chiqadi) ===== -->
+  <section id="blokEkran" class="blok-ekran" hidden>
+    <div class="blok-ichi">
+      <div class="blok-belgi">⏳</div>
+      <h1>Hozir dam olish vaqti emas</h1>
+      <p class="blok-izoh">Telefonda ko'p o'tirding. Boshqa ilovalar yana ochiladi:</p>
+      <div class="blok-soat" id="blokQoldi">--:--</div>
+      <p class="blok-izoh">Telegram ochiq. Qolgan vaqtni rejangga sarfla 👇</p>
+      <ul class="blok-reja" id="blokReja"></ul>
+      <button class="tugma asosiy" id="telegramOch">Telegramni ochish</button>
+      <button class="tugma" id="rejagaOt">Rejamni ochish</button>
+    </div>
+  </section>
+
+  <!-- ===== Oddiy ilova ===== -->
+  <main id="ilova">
+    <header class="sarlavha">
+      <div>
+        <h1>Diqqat</h1>
+        <p id="bugunMatn"></p>
+      </div>
+      <div class="olov" id="olov" title="Ketma-ket rejani to'liq bajargan kunlar">🔥 0</div>
+    </header>
+
+    <nav class="tablar">
+      <button data-tab="reja" class="faol">📋 Reja</button>
+      <button data-tab="baholar">🎓 Baholar</button>
+      <button data-tab="blok">🔒 Blok</button>
+    </nav>
+
+    <!-- REJA -->
+    <section class="tab" id="tab-reja">
+      <div class="kun-tanlash">
+        <button class="kichik" id="oldingiKun" aria-label="Oldingi kun">‹</button>
+        <strong id="tanlanganKun"></strong>
+        <button class="kichik" id="keyingiKun" aria-label="Keyingi kun">›</button>
+      </div>
+
+      <div class="karta progress-karta">
+        <div class="halqa" id="halqa"><span id="foiz">0%</span></div>
+        <div>
+          <strong id="bajarildiMatn">0 / 0 bajarildi</strong>
+          <p class="xira" id="maslahat">Bugungi rejangni yoz.</p>
+        </div>
+      </div>
+
+      <ul class="vazifalar" id="vazifalar"></ul>
+
+      <form class="karta qoshish" id="vazifaForm">
+        <input type="time" id="vVaqt" required>
+        <input type="text" id="vNom" placeholder="Masalan: Matematika uy vazifasi" maxlength="80" required>
+        <select id="vTur">
+          <option value="dars">📚 Dars</option>
+          <option value="uy">✏️ Uy vazifa</option>
+          <option value="sport">⚽ Sport</option>
+          <option value="dam">😌 Dam olish</option>
+          <option value="boshqa">📌 Boshqa</option>
+        </select>
+        <button class="tugma asosiy" type="submit">Qo'shish</button>
+      </form>
+      <button class="tugma" id="shablon">⚡ "Maktab kuni" shablonini qo'shish</button>
+    </section>
+
+    <!-- BAHOLAR -->
+    <section class="tab" id="tab-baholar" hidden>
+      <div class="karta umumiy-baho">
+        <span class="xira">O'rtacha baho</span>
+        <strong id="umumiyOrtacha">—</strong>
+      </div>
+      <form class="karta qoshish" id="bahoForm">
+        <input type="text" id="bFan" list="fanlar" placeholder="Fan (masalan: Matematika)" maxlength="40" required>
+        <datalist id="fanlar"></datalist>
+        <div class="baho-tugmalar" id="bahoTugmalar">
+          <button type="button" data-b="2">2</button>
+          <button type="button" data-b="3">3</button>
+          <button type="button" data-b="4">4</button>
+          <button type="button" data-b="5" class="tanlangan">5</button>
+        </div>
+        <button class="tugma asosiy" type="submit">Bahoni yozish</button>
+      </form>
+      <ul class="fanlar-royxat" id="fanlarRoyxat"></ul>
+      <p class="xira kichik-matn">Bahoni o'chirish uchun ustiga bosing.</p>
+    </section>
+
+    <!-- BLOK -->
+    <section class="tab" id="tab-blok" hidden>
+      <!-- Ilova ichida ko'rinadi -->
+      <div id="blokIlovada" hidden>
+        <div class="karta" id="xizmatKarta"></div>
+
+        <div class="karta">
+          <strong>Blokgacha ishlatilgan vaqt (Telegram hisobga kirmaydi)</strong>
+          <div class="chiziq"><div id="ishlatildiChiziq"></div></div>
+          <p class="xira" id="ishlatildiMatn"></p>
+        </div>
+
+        <div class="karta" id="holatKarta"></div>
+
+        <div class="karta">
+          <label for="limitTanla"><strong>Blokdan oldin ruxsat</strong></label>
+          <p class="xira">Shuncha o'tirsang, Telegramdan boshqa ilovalar 1 soatga yopiladi. Keyin hisob yana boshlanadi.</p>
+          <select id="limitTanla">
+            <option value="15">15 daqiqa</option>
+            <option value="30">30 daqiqa</option>
+            <option value="45">45 daqiqa</option>
+            <option value="60">1 soat</option>
+            <option value="90">1,5 soat</option>
+            <option value="120">2 soat</option>
+          </select>
+          <button class="tugma asosiy" id="diqqatBoshla">🎯 Hozir 1 soat dars qilaman (blokni yoq)</button>
+        </div>
+        <p class="xira kichik-matn">Doim ochiq: Telegram, qo'ng'iroqlar, sozlamalar, bosh ekran.</p>
+      </div>
+
+      <!-- Saytda (brauzerda) ko'rinadi -->
+      <div id="blokSaytda" class="karta">
+        <strong>Bloklash faqat Android ilovada ishlaydi</strong>
+        <p class="xira">Brauzer boshqa ilovalarni yopa olmaydi. Ilovani o'rnating:</p>
+        <a class="tugma asosiy" id="apkHavola" href="#">📥 Diqqat.apk ni yuklab olish</a>
+        <ol class="qadamlar">
+          <li>APK ni oching. "Noma'lum manbalar" so'ralsa, ruxsat bering.</li>
+          <li>Ilovada <b>Blok</b> → <b>Yoqish</b> → "Diqqat" xizmatini yoqing.</li>
+          <li>Android 13+ "Cheklangan sozlama" desa: Sozlamalar → Ilovalar → Diqqat → ⋮ → <b>Cheklangan sozlamalarga ruxsat</b>, keyin qayta yoqing.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/1-saqlash.js"></script>
+  <script src="js/2-reja.js"></script>
+  <script src="js/3-baholar.js"></script>
+  <script src="js/4-blok.js"></script>
+  <script src="js/5-asosiy.js"></script>
+</body>
+</html>
